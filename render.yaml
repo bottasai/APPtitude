@@ -3,9 +3,11 @@ services:
     name: apptitude-app
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
     envVars:
       - key: XAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
         sync: false
       - key: PYTHON_VERSION
         value: 3.11.0
