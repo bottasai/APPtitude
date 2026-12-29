@@ -14,10 +14,8 @@ APPtitude is an interactive web application designed to help students improve th
 
 ## Technical Stack
 
-- Backend: Python Flask
-- Frontend: HTML/JavaScript
-- AI Integration: X.AI Grok API
-- Production Server: Gunicorn
+- App framework: Python, Streamlit
+- AI Integration: X.AI Grok API and Google Gemini API
 
 ## Setup
 
@@ -28,11 +26,17 @@ APPtitude is an interactive web application designed to help students improve th
    ```
 3. Set up environment variables:
    - Create a `.env` file
-   - Add your X.AI API key: `XAI_API_KEY=your_api_key_here`
+   - Add at least one API key: `XAI_API_KEY=your_api_key_here` and/or `GEMINI_API_KEY=your_api_key_here`
+   - Optional: set `XAI_MODEL` or `GEMINI_MODEL` to use a different model
 
 4. Run the application:
    ```bash
-   python app.py
+   streamlit run app.py
+   ```
+
+5. Run the tests:
+   ```bash
+   python -m unittest discover tests
    ```
 
 ## Deployment
@@ -42,7 +46,7 @@ The application is configured for deployment on Render.com:
 1. Push code to GitHub
 2. Create a new Web Service on Render
 3. Connect your repository
-4. Add environment variables
+4. Add environment variables (`XAI_API_KEY` and/or `GEMINI_API_KEY`)
 5. Deploy
 
 ## License
